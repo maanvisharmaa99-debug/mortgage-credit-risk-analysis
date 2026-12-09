@@ -1,0 +1,11 @@
+feature,odds_ratio_per_1sd,sd
+credit_score,0.53,44.14
+ltv,1.33,16.83
+dti,1.47,9.37
+int_rate,1.05,0.59
+log_upb,1.12,0.55
+purchase,0.93,0.5
+cashout,1.05,0.41
+investor,1.07,0.25
+first_time,1.11,0.42
+two_borrowers,0.74,0.5
