@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who falls behind on a mortgage</title>
+<meta name="claude:search" content="A magazine-style analytics feature on mortgage credit risk using a public Freddie Mac 2019 loan sample. It shows a street of 100 homes, five borrower groups as postcards, a default model and stress scenarios. Also called a credit risk portfolio project.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M2.5 11.8 12 3.6l9.5 8.2-1.3 1.5-1.2-1V20.5a.9.9 0 0 1-.9.9h-4.4v-6.2h-3.4v6.2H6.4a.9.9 0 0 1-.9-.9V12.3l-1.2 1z"/></symbol>
+</defs></svg>
+
+<header class="mast"><div class="wrap mast-in">
+ <a class="wordmark" href="#top"><b>MS</b><span>Mortgage credit risk<br><small style="font:400 13px var(--sans);color:var(--mut)">Freddie Mac 2019 sample</small></span></a>
+ <nav class="views" aria-label="Sections">
+  <a href="#street">The street</a><a href="#groups">Five groups</a><a href="#time">Over time</a><a href="#model">The model</a><a href="#stress">Stress test</a>
+ </nav>
+ <span class="byline">Analysis by Manvi Sharma</span>
+</div></header>
+
+<main id="top" class="wrap">
+<div class="hero">
+ <div class="brand"><svg viewBox="0 0 30 18" fill="currentColor"><use href="#home" x="0" y="0" width="18" height="18"/><use href="#home" x="12" y="3" width="15" height="15" opacity=".5"/></svg>An independent analysis of 50,000 US home loans</div>
+ <h1 class="ttl">Who falls behind on a <em>mortgage</em>?</h1>
+ <p class="lede">Of 50,000 loans from 2019, <b>about 1 in 18</b> was at some point 90 days late. <b>Credit score</b> tells most of the story, and a downturn would roughly double it.</p>
+ <p class="dek">Built from Freddie Mac's public loan data with Python and SQL: borrower profiles, five groups, a default model and a stress test.</p>
+ <figure class="heroimg"><img src="img/hero.jpg" alt="Aerial view of a suburban neighbourhood with rows of houses and autumn trees" width="1600" height="900"><figcaption>A neighbourhood is a portfolio of loans. 50,000 of them sit behind this analysis.</figcaption></figure>
+ <div class="glance">
+  <div class="g"><div class="n">50,000</div><p><b>loans</b> and about 2 million monthly payment records.</p></div>
+  <div class="g"><div class="n">5.6<span class="u">%</span></div><p>were ever <b>90+ days late</b>, mostly during COVID forbearance.</p></div>
+  <div class="g"><div class="n">0.73</div><p>model <b>AUC</b> on 14,986 loans it had never seen.</p></div>
+  <div class="g"><div class="n">22<span class="u">x</span></div><p>gap between the <b>safest and riskiest</b> tenth of loans.</p></div>
+ </div>
+</div>
+
+<section id="street">
+ <p class="kick">The street</p>
+ <h2>One hundred homes</h2>
+ <p class="sec-lede">Imagine every 100 loans as a street of 100 homes. Coral roofs are the loans that fell 90 or more days behind at some point. Pick a credit score band.</p>
+ <div class="card">
+  <div class="filters" id="bands"><span class="lbl">Credit score at origination</span></div>
+  <div class="street">
+   <div class="houses" id="houses" role="img" aria-label="Pictogram of 100 homes"></div>
+   <div><div class="big"><span id="st-n">6</span><small> of 100</small></div><p id="st-t"></p>
+    <div class="key"><span><i style="background:var(--violetL)"></i>Paid on time</span><span><i style="background:var(--risk)"></i>90+ days late</span></div></div>
+  </div>
+  <p class="note">From under 680 to 780 and above, the late share falls from 14.1% to 1.9%.</p>
+ </div>
+</section>
+
+<section id="groups">
+ <p class="kick">Five groups</p>
+ <h2>Borrowers fall into five kinds</h2>
+ <p class="sec-lede">A clustering method (k-means) grouped the loans using score, loan-to-value, debt-to-income, loan size, rate, purpose and occupancy. Each postcard is one group.</p>
+ <div class="cards" id="cards"></div>
+</section>
+
+<section id="time">
+ <p class="kick">Over time</p>
+ <h2>The shock arrives in spring 2020</h2>
+ <p class="sec-lede">Almost no loan was late before COVID. Then forbearance programs let people pause payments, and delinquency jumped.</p>
+ <div class="card"><h3>Share of active loans 90+ days late</h3><p class="sub">Monthly, April 2019 to 2026</p><div class="chart"><canvas id="c-month" role="img" aria-label="Monthly delinquency line chart"></canvas></div>
+ <p class="note">It rose from 0.05% in January 2020 to 3.4% by February 2021, then drifted down to about 0.8%.</p></div>
+</section>
+
+<section id="model">
+ <p class="kick">The model</p>
+ <h2>A simple model beat the neural network</h2>
+ <p class="sec-lede">Both models used the same ten inputs and the same 70/30 split between training and testing loans.</p>
+ <div class="two">
+  <div class="card"><h3>What raises the odds</h3><p class="sub">Odds multiplier per one standard deviation. Above 1 raises risk.</p><div class="chart"><canvas id="c-odds" role="img" aria-label="Odds ratios"></canvas></div></div>
+  <div class="card"><h3>It sorts risk well</h3><p class="sub">Actual late share in each tenth of test loans, ranked by predicted risk.</p><div class="chart"><canvas id="c-dec" role="img" aria-label="Delinquency by risk tenth"></canvas></div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h3>Model comparison</h3>
+  <table><thead><tr><th>Model</th><th>AUC</th><th>Result</th></tr></thead><tbody>
+  <tr><td>Logistic regression</td><td>0.730</td><td><span class="pill ok">Chosen</span></td></tr>
+  <tr><td>Neural network (two small layers)</td><td>0.621</td><td><span class="pill bad">Overfit</span></td></tr></tbody></table>
+  <p class="note">The neural network memorised the training loans and did worse on new ones. With about 2,800 late loans, the simple model generalises better and is easier to explain.</p></div>
+</section>
+
+<section id="stress">
+ <p class="kick">Stress test</p>
+ <h2>What if the economy turns?</h2>
+ <p class="sec-lede">Shift every borrower's numbers, then re-score the loans with the model. The shock sizes are my assumptions to show the method, not forecasts.</p>
+ <div class="card"><div class="filters" id="scs"><span class="lbl">Scenario</span></div>
+  <div class="sc"><div><div class="big" id="sc-v">5.6%</div><p id="sc-t" style="margin:6px 0 0;color:#4a4060"></p></div><div class="bars" id="bars"></div></div>
+  <p class="note">A 30-point drop in credit scores moves delinquency the most. All three shocks together double it.</p></div>
+</section>
+
+<section id="limits">
+ <p class="kick">Method and limits</p>
+ <h2>What this does not show</h2>
+ <ul class="limits">
+  <li>"Late" means ever 90+ days behind, or ending in a short sale, charge-off or foreclosure. Only 51 loans (0.1%) had a true credit loss.</li>
+  <li>Most delinquency comes from COVID forbearance in 2020, so this measures payment stress, not final losses.</li>
+  <li>Five groups were chosen for clear meaning. Silhouette scores were slightly higher for three or four.</li>
+  <li>One vintage year only. Results may differ for other years.</li>
+ </ul>
+</section>
+</main>
+<footer><div class="wrap"><p>Independent project by <a href="https://www.linkedin.com/in/manvi-sharma01">Manvi Sharma</a>. Not affiliated with or endorsed by Freddie Mac.</p>
+<p>Photos: free stock photography. Credits to be listed by the author.</p>
+<p>Data: Freddie Mac Single-Family Loan-Level Dataset, 2019 sample (public). Built with Python, SQL and Chart.js.</p></div></footer>
+<script id="data" type="application/json">{"band": [{"band": "<680", "n": 3833, "pct": 14.1}, {"band": "680-739", "n": 14714, "pct": 8.4}, {"band": "740-779", "n": 16181, "pct": 4.5}, {"band": "780+", "n": 15254, "pct": 1.9}], "seg": [{"name": "High-LTV buyers", "share_pct": 20.6, "credit_score": 707.3, "ltv": 85.9, "dti": 38.9, "loan_size": 223096.5, "rate": 4.6, "delinq_pct": 10.9}, {"name": "Cash-out refinancers", "share_pct": 19.1, "credit_score": 737.1, "ltv": 65.4, "dti": 35.9, "loan_size": 234775.9, "rate": 4.3, "delinq_pct": 5.9}, {"name": "Investors", "share_pct": 6.8, "credit_score": 755.6, "ltv": 69.6, "dti": 35.6, "loan_size": 188951.3, "rate": 5.0, "delinq_pct": 5.7}, {"name": "Low-rate refinancers", "share_pct": 21.2, "credit_score": 757.5, "ltv": 68.8, "dti": 33.3, "loan_size": 288729.6, "rate": 3.8, "delinq_pct": 3.9}, {"name": "Strong-credit buyers", "share_pct": 32.3, "credit_score": 776.9, "ltv": 81.0, "dti": 33.9, "loan_size": 278136.0, "rate": 4.1, "delinq_pct": 3.1}], "monthly": {"labels": ["Apr 2019", "May 2019", "Jun 2019", "Jul 2019", "Aug 2019", "Sep 2019", "Oct 2019", "Nov 2019", "Dec 2019", "Jan 2020", "Feb 2020", "Mar 2020", "Apr 2020", "May 2020", "Jun 2020", "Jul 2020", "Aug 2020", "Sep 2020", "Oct 2020", "Nov 2020", "Dec 2020", "Jan 2021", "Feb 2021", "Mar 2021", "Apr 2021", "May 2021", "Jun 2021", "Jul 2021", "Aug 2021", "Sep 2021", "Oct 2021", "Nov 2021", "Dec 2021", "Jan 2022", "Feb 2022", "Mar 2022", "Apr 2022", "May 2022", "Jun 2022", "Jul 2022", "Aug 2022", "Sep 2022", "Oct 2022", "Nov 2022", "Dec 2022", "Jan 2023", "Feb 2023", "Mar 2023", "Apr 2023", "May 2023", "Jun 2023", "Jul 2023", "Aug 2023", "Sep 2023", "Oct 2023", "Nov 2023", "Dec 2023", "Jan 2024", "Feb 2024", "Mar 2024", "Apr 2024", "May 2024", "Jun 2024", "Jul 2024", "Aug 2024", "Sep 2024", "Oct 2024", "Nov 2024", "Dec 2024", "Jan 2025", "Feb 2025", "Mar 2025", "Apr 2025", "May 2025", "Jun 2025", "Jul 2025", "Aug 2025", "Sep 2025", "Oct 2025", "Nov 2025", "Dec 2025", "Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026"], "rate": [0.0, 0.01, 0.02, 0.02, 0.02, 0.03, 0.03, 0.04, 0.04, 0.05, 0.06, 0.07, 0.07, 0.2, 2.07, 2.96, 3.25, 3.28, 3.22, 3.23, 3.28, 3.28, 3.42, 3.31, 3.16, 3.05, 2.89, 2.71, 2.56, 2.37, 2.16, 2.1, 2.0, 1.87, 1.75, 1.57, 1.4, 1.28, 1.2, 1.15, 1.12, 0.99, 1.01, 0.99, 0.98, 0.95, 0.97, 0.94, 0.89, 0.85, 0.78, 0.79, 0.74, 0.73, 0.78, 0.84, 0.75, 0.77, 0.74, 0.71, 0.69, 0.66, 0.72, 0.73, 0.73, 0.76, 0.77, 0.76, 0.9, 0.87, 0.9, 0.87, 0.85, 0.85, 0.92, 0.88, 0.95, 0.91, 0.83, 0.83, 0.92, 0.9, 0.91, 0.92, 0.9, 0.83, 0.84]}, "scen": [{"scenario": "Baseline", "predicted_delinquency_pct": 5.59, "change_pts": 0.0, "change_pct": 0.0}, {"scenario": "Job-loss stress: DTI +5 pts", "predicted_delinquency_pct": 6.69, "change_pts": 1.1, "change_pct": 20.0}, {"scenario": "Home price drop: LTV +10 pts", "predicted_delinquency_pct": 6.51, "change_pts": 0.92, "change_pct": 16.0}, {"scenario": "Credit tightening: score -30", "predicted_delinquency_pct": 8.23, "change_pts": 2.64, "change_pct": 47.0}, {"scenario": "Combined stress", "predicted_delinquency_pct": 11.25, "change_pts": 5.66, "change_pct": 101.0}], "odds": {"labels": ["Debt-to-income", "Loan-to-value", "Loan size", "First-time buyer", "Investment property", "Cash-out refinance", "Interest rate", "Purchase loan", "Two borrowers", "Credit score"], "vals": [1.47, 1.33, 1.12, 1.11, 1.07, 1.05, 1.05, 0.93, 0.74, 0.53]}, "decile": [0.7, 1.3, 1.3, 2.9, 3.9, 5.5, 7.5, 7.1, 9.9, 15.8]}</script>
+<script src="js/chart.umd.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
